@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inflationary Pressures</title>
+  <meta name="claude:search" content="A satirical moving infographic about a New Zealand cannabis dealer whose $20 gram has never gone up. Drag a year slider from 2000 to 2026 to watch a cartoon baggie shrink and an outlined family of four empty out as the cost of living rises.">
+  <meta name="description" content="How a family of four gets by on $20 grams, 2000 to 2026.">
+  <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="sheet">
+    <header>
+      <h1>Inflationary Pressures</h1>
+      <p>How a family of four gets by on $20 grams, 2000 to 2026</p>
+    </header>
+
+    <div class="panels">
+      <section class="panel bag" aria-labelledby="bag-title">
+        <svg id="bag" viewBox="0 0 320 380" role="img" aria-label="A cartoon zip bag of weed with a $20 sticker. The weed shrinks as the years pass."></svg>
+        <div class="stat">
+          <h2 id="bag-title">What $20 should buy</h2>
+          <p class="num" id="grams">0.51g</p>
+          <p>if the price of a gram had kept up with inflation since 2000</p>
+        </div>
+      </section>
+
+      <section class="panel family" aria-labelledby="fam-title">
+        <svg id="family" viewBox="0 0 400 300" role="img" aria-label="Outlines of Darren, his wife and their two kids, filled to show how much of the family's weekly costs his dealing covers."></svg>
+        <div class="stat">
+          <h2 id="fam-title">What Darren’s dealing covers</h2>
+          <p class="num" id="cover">56%</p>
+          <p>of the <b id="need">$1,794</b> a week a family of four needs</p>
+        </div>
+      </section>
+    </div>
+
+    <div class="control">
+      <output class="year" id="year" for="slider">2026</output>
+      <div class="track">
+        <p id="story">Darren sells 50 grams a week for $1,000, which leaves his family $794 short. He would need to sell 90.</p>
+        <input id="slider" type="range" min="2000" max="2026" step="1" value="2026" aria-label="Year">
+        <div class="ticks" aria-hidden="true"><span>2000</span><span id="cross"></span><span>2026</span></div>
+      </div>
+      <button id="play" type="button">Play</button>
+    </div>
+  </main>
+
+  <footer>
+    <h2>Notes and sources</h2>
+    <p><b>The price.</b> A foil “tinny” of roughly a gram has sold for about $20 <a href="https://drugfoundation.org.nz/news-and-reports/dry-times">for decades</a>, according to the NZ Drug Foundation. The earliest mention found was <a href="https://www.cannabisculture.com/content/2000/02/17/1330/">published in 2000</a>, so the page starts there.</p>
+    <p><b>What a family needs.</b> New Zealand’s <a href="https://www.livingwage.org.nz/what-is-the-living-wage">Living Wage</a> is worked out for two adults and two children on 60 paid hours a week, so the weekly figure is 60 times the hourly rate, before tax. It began in 2013. Earlier years are estimates that take the 2013 figure back using inflation, and 2014 to 2016 are estimated from the rates on either side.</p>
+    <p><b>Inflation.</b> <a href="https://fred.stlouisfed.org/series/NZLCPIALLAINMEI">Consumers price index</a>, yearly averages. 2025 and 2026 are carried forward using <a href="https://www.calculate.co.nz/reference/nz-cpi-inflation.php">published quarterly changes</a>, up to September 2026.</p>
+    <p><b>Darren.</b> He is made up, and so are his 50 grams a week. The $1,000 is what he takes in before paying his supplier. All figures are in New Zealand dollars.</p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
