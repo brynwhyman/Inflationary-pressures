@@ -92,17 +92,17 @@
     $("cover").textContent = Math.round(cover * 100) + "%";
     $("need").textContent = dollars(n);
     document.body.classList.toggle("short", gap < 0);
-    $("story").textContent = `Darren sells ${gramsPerWeek} grams a week for ${dollars(takings)}, which ` + (gap >= 0
-      ? `covers his family with ${dollars(gap)} to spare.`
-      : `leaves his family ${dollars(-gap)} short. He would need to sell ${Math.ceil(n / price)}.`);
-    slider.setAttribute("aria-valuetext", `${y}: covers ${Math.round(cover * 100)}% of costs`);
+    $("story").textContent = `Darren sells ${gramsPerWeek} grams for ${dollars(takings)} a week` + (gap >= 0
+      ? `, which pays the bills with ${dollars(gap)} left over.`
+      : ` and is ${dollars(-gap)} short. He’d have to sell ${Math.ceil(n / price)} grams to pay the bills.`);
+    slider.setAttribute("aria-valuetext", `${y}: dealing pays for ${Math.round(cover * 100)}% of living costs`);
   };
 
   // Mark the first year his takings fall short, lined up with the 34px thumb.
   let crossYear = FIRST;
   while (crossYear < LAST && need(crossYear) <= takings) crossYear++;
   const at = (crossYear - FIRST) / (LAST - FIRST);
-  $("cross").textContent = `${crossYear}: falls short`;
+  $("cross").textContent = `${crossYear}: first year short`;
   $("cross").style.left = `calc(17px + (100% - 34px) * ${at})`;
 
   // ---- Movement ----
