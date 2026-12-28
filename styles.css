@@ -35,12 +35,15 @@ a { color: inherit; text-underline-offset: 3px; }
 
 header { padding: 24px 4vw 20px; }
 h1 {
-  font-size: clamp(2rem, 4.6vw, 3.25rem);
+  max-width: 24em;
+  font-size: clamp(1.5rem, 3.3vw, 2.6rem);
   font-weight: 800;
-  line-height: 1.02;
-  letter-spacing: -0.03em;
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
 }
-header p { margin-top: 6px; font-size: clamp(1rem, 1.6vw, 1.25rem); }
+@media (min-width: 641px) { h1 span { display: block; } }
+header p { margin-bottom: 6px; font-weight: 600; }
 
 .panels { display: grid; grid-template-columns: 1fr 1fr; }
 .panel {
@@ -50,7 +53,7 @@ header p { margin-top: 6px; font-size: clamp(1rem, 1.6vw, 1.25rem); }
   padding: 24px 4vw;
   text-align: center;
 }
-.panel svg { width: 100%; height: calc(100svh - 486px); min-height: 220px; max-height: 560px; display: block; }
+.panel svg { width: 100%; height: calc(100svh - 518px); min-height: 220px; max-height: 560px; display: block; }
 .bag { background: var(--lilac); }
 .family { background: #f1eefc; }
 
@@ -158,9 +161,9 @@ footer p + p { margin-top: 12px; }
 
 /* Short phones: keep the slider on screen */
 @media (max-width: 640px) and (max-height: 720px) {
-  h1 { font-size: 1.8rem; }
+  h1 { font-size: 1.3rem; }
   header { padding-block: 10px 8px; }
-  header p { font-size: 0.875rem; }
+  header p { margin-bottom: 2px; font-size: 0.875rem; }
   .panel { padding-block: 6px; }
   .panel svg { height: 124px; }
   .stat, #story { font-size: 0.875rem; }
