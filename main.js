@@ -7,7 +7,7 @@
 
   // ---- The numbers ----
   const need = (y) => hours * (livingWage[y] ?? livingWage[2013] * cpi[y] / cpi[2013]);
-  const grams = (y) => cpi[FIRST] / cpi[y];
+  const cost = (y) => price * cpi[y] / cpi[FIRST];
   // Values between two years, so the pictures move smoothly.
   const between = (f, t) => {
     const a = Math.floor(t), b = Math.min(a + 1, LAST);
@@ -31,15 +31,33 @@
     [104, 306, 1, 12, C], [160, 308, 1.08, -6, A], [217, 307, 1, 16, B],
   ];
 
+  // One $1 coin seen from slightly above, sitting at height n in its stack.
+  const FLOOR = 288, THICK = 11.5;
+  const coin = (x, n, cls) => {
+    const y = FLOOR - 10 - (n + 1) * THICK;
+    return `<g class="${cls}">
+      <path fill="#d99a1c" stroke="#1c1440" stroke-width="2.500" d="M${x - 37} ${y}v${THICK}a37 10 0 0 0 74 0v${-THICK}"/>
+      <ellipse cx="${x}" cy="${y}" rx="37" ry="10" fill="#ffd34d" stroke="#1c1440" stroke-width="2.500"/>
+      <ellipse cx="${x}" cy="${y}" rx="27" ry="6" fill="none" stroke="#d99a1c" stroke-width="2"/>
+    </g>`;
+  };
+  const stack = (x, count, cls) => Array.from({ length: count }, (_, n) => coin(x, n, cls)).join("");
+  const maxExtra = Math.round(cost(LAST)) - price;
+
   $("bag").innerHTML = `
     <style>
       .ol{stroke:#1c1440;stroke-width:4;stroke-linejoin:round;vector-effect:non-scaling-stroke}
       .ln,.hair,.hi{fill:none;stroke-linecap:round;vector-effect:non-scaling-stroke}
       .ln{stroke:#1f5c2a;stroke-width:2.5}.hair{stroke:#f08a24;stroke-width:2.5}.hi{stroke:#d3f3a8;stroke-width:3}
+      .extra{opacity:0;transform:translateY(-26px);transition:opacity .2s,transform .25s ease-in}
+      .extra.on{opacity:1;transform:none}
+      @media (prefers-reduced-motion:reduce){.extra{transition:none}}
     </style>
+    <path d="M6 ${FLOOR}H394" stroke="#1c1440" stroke-width="4" stroke-linecap="round"/>
+    <g transform="translate(-14 11) scale(.78)">
     <path fill="#a99be8" d="M48 36H290Q296 36 295 44L292 346Q291 366 272 366H66Q48 366 47 348Z"/>
     <path fill="#f4f1ff" d="M36 24H284Q288 24 288 30L284 334Q283 354 264 354H56Q37 354 36 334L32 30Q32 24 36 24Z"/>
-    <g id="weed">${pile.map((b) => bud(...b)).join("")}</g>
+    <g>${pile.map((b) => bud(...b)).join("")}</g>
     <path fill="#fff" opacity=".45" d="M50 96Q58 90 66 96L62 300Q56 314 52 300Z"/>
     <path fill="#fff" opacity=".3" d="M76 96Q82 92 86 96L82 220Q78 226 76 218Z"/>
     <path fill="#e2466b" d="M33 48H287L286.700 62H33.300Z"/>
@@ -49,7 +67,10 @@
       <circle cx="235" cy="112" r="39" fill="#1c1440" opacity=".25"/>
       <circle cx="232" cy="108" r="39" fill="#ffd83d" stroke="#1c1440" stroke-width="4"/>
       <text x="232" y="120" text-anchor="middle" font-size="34" font-weight="800" fill="#1c1440" letter-spacing="-1">$20</text>
-    </g>`;
+    </g>
+    </g>
+    ${stack(266, price, "")}${stack(351, maxExtra, "extra")}`;
+  const extras = document.querySelectorAll(".extra");
 
   // ---- Family ----
   // A person in a 100 x 260 box, feet on the bottom edge.
@@ -78,17 +99,15 @@
   // ---- Draw one moment in time ----
   const slider = $("slider");
   const draw = (t) => {
-    const g = between(grams, t), n = between(need, t), cover = takings / n;
+    const c = Math.round(between(cost, t)), n = between(need, t), cover = takings / n;
     const y = Math.round(t), gap = takings - n;
 
-    // Area follows weight, so length scales by the square root.
-    const s = Math.sqrt(g);
-    $("weed").setAttribute("transform", `translate(160 346) scale(${s}) translate(-160 -346)`);
+    extras.forEach((e, i) => e.classList.toggle("on", i < c - price));
     const level = 4 + 256 * (1 - Math.min(cover, 1)); // people span 4 to 260
     fills.forEach((f) => { f.setAttribute("y", level); f.setAttribute("height", 260 - level); });
 
     $("year").textContent = y;
-    $("grams").textContent = g.toFixed(2) + "g";
+    $("cost").textContent = dollars(c);
     $("cover").textContent = Math.round(cover * 100) + "%";
     $("need").textContent = dollars(n);
     document.body.classList.toggle("short", gap < 0);
